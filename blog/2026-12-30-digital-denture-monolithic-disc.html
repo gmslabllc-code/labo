@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="人工歯と義歯床の材料を1枚にまとめたモノリシックディスクから、総義歯を1回の切削で仕上げる考え方について、Ivoclar公式製品資料で確認できる構成と数値を整理し、ラボの立場で確認したい点を解説します。" />
+<link rel="icon" href="data:," />
+<title>1枚のディスクから総義歯を削り出す ― デジタルデンチャーで接着工程がなくなる意味｜GMSラボ ブログ</title>
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="GMSラボ" />
+<meta property="og:title" content="1枚のディスクから総義歯を削り出す ― デジタルデンチャーで接着工程がなくなる意味｜GMSラボ ブログ" />
+<meta property="og:description" content="人工歯と義歯床の材料を1枚にまとめたモノリシックディスクから、総義歯を1回の切削で仕上げる考え方について、Ivoclar公式製品資料で確認できる構成と数値を整理し、ラボの立場で確認したい点を解説します。" />
+<meta property="og:url" content="https://gmslabllc-code.github.io/labo/blog/2026-12-30-digital-denture-monolithic-disc.html" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  /* ===== DESIGN tokens (GMS Lab Homepage と共通) ===== */
+  :root{
+    --primary:#1D4E89;
+    --primary-bright:#2E7CD6;
+    --accent:#38BDF8;
+    --text:#14212E;
+    --text-muted:#5B6B7A;
+    --background:#FFFFFF;
+    --surface:#F2F6FA;
+    --border:#D9E2EC;
+    --font:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
+    --r-sm:4px; --r-md:10px; --r-lg:16px;
+    --sp-sm:8px; --sp-md:20px; --sp-lg:40px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--font);
+    color:var(--text); background:var(--surface);
+    line-height:1.75; font-size:1rem;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  img{max-width:100%; display:block}
+  a{color:var(--primary-bright)}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+  @media (max-width:640px){ .wrap{padding:0 18px} }
+  button{min-height:2.25rem; font-family:var(--font)}
+
+  /* ---------- Header（トップページと共通） ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(1.4) blur(10px);
+    -webkit-backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease;
+  }
+  header.scrolled{border-bottom-color:var(--border)}
+  .header-in{display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px; transition:height .3s ease}
+  header.scrolled .header-in{height:56px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); min-height:44px}
+  .brand-mark{
+    width:40px; height:40px; flex:none;
+    background:var(--primary); color:#fff;
+    display:grid; place-items:center;
+    font-weight:700; font-size:13px; letter-spacing:.04em;
+    border-radius:var(--r-md);
+  }
+  .brand-text{line-height:1.25}
+  .brand-text strong{display:block; font-size:19px; font-weight:900; letter-spacing:.05em}
+  .brand-text span{display:block; font-size:11px; color:var(--text-muted)}
+  nav.main{display:flex; align-items:center; gap:2px}
+  nav.main a{
+    color:var(--text-muted); text-decoration:none; font-size:13.5px; font-weight:500;
+    padding:10px 11px; border-radius:var(--r-sm); min-height:44px; display:inline-flex; align-items:center;
+    position:relative;
+  }
+  nav.main a::after{
+    content:""; position:absolute; left:11px; right:11px; bottom:6px; height:2px;
+    background:var(--primary-bright); transform:scaleX(0); transform-origin:0 50%;
+    transition:transform .3s ease;
+  }
+  nav.main a:hover::after, nav.main a.active::after{transform:scaleX(1)}
+  nav.main a.active{color:var(--primary); font-weight:700}
+  nav.main a.cta{
+    background:var(--primary); color:#fff; font-weight:700; margin-left:10px; padding:10px 18px;
+    border-radius:var(--r-md);
+    transition:background .25s ease, transform .25s ease;
+  }
+  nav.main a.cta::after{display:none}
+  nav.main a.cta:hover{background:var(--primary-bright); transform:translateY(-1px)}
+  .menu-btn{
+    display:none; width:44px; height:44px; border:1px solid var(--border); background:var(--background);
+    border-radius:var(--r-md); cursor:pointer; padding:0; align-items:center; justify-content:center; flex-direction:column; gap:5px;
+  }
+  .menu-btn span{display:block; width:20px; height:2px; background:var(--text); border-radius:2px; transition:transform .3s ease, opacity .3s ease}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media (max-width:940px){
+    nav.main{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      background:var(--background); border-bottom:1px solid var(--border);
+      flex-direction:column; align-items:stretch; padding:10px 18px 16px; gap:2px;
+    }
+    nav.main.open{display:flex}
+    nav.main a{padding:12px 10px; font-size:15px}
+    nav.main a::after{display:none}
+    nav.main a.cta{margin:8px 0 0; justify-content:center}
+    .menu-btn{display:flex}
+  }
+
+  /* ---------- Article ---------- */
+  .article-wrap{max-width:820px; margin:0 auto; padding:110px 24px 84px}
+  @media (max-width:640px){ .article-wrap{padding:100px 18px 64px} }
+  .breadcrumb{font-size:13px; color:var(--text-muted); margin:0 0 18px}
+  .breadcrumb a{color:var(--text-muted); text-decoration:none}
+  .breadcrumb a:hover{color:var(--primary)}
+  .article-card{
+    background:var(--background); border:1px solid var(--border); border-radius:var(--r-lg);
+    padding:44px 44px 40px;
+  }
+  @media (max-width:640px){ .article-card{padding:30px 22px} }
+  .post-meta{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--text-muted); margin:0 0 14px}
+  .post-cat{
+    background:var(--surface); border:1px solid var(--border); color:var(--primary);
+    font-weight:700; font-size:12px; padding:2px 10px; border-radius:999px;
+  }
+  .article-card h1{font-size:clamp(1.55rem, 3.4vw, 2.05rem); line-height:1.5; font-weight:900; margin:0 0 34px; color:var(--text)}
+  .article-body h2{
+    font-size:1.32rem; font-weight:700; line-height:1.5; color:var(--primary);
+    margin:40px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--border);
+  }
+  .article-body h2:first-child{margin-top:0}
+  .article-body h3{font-size:1.1rem; font-weight:700; color:var(--text); margin:28px 0 10px}
+  .article-body p{margin:0 0 16px}
+  .article-body ul, .article-body ol{margin:0 0 16px; padding-left:1.4em}
+  .article-body li{margin-bottom:6px}
+  .article-body table{border-collapse:collapse; width:100%; margin:0 0 20px; font-size:.94rem}
+  .article-body th, .article-body td{border:1px solid var(--border); padding:9px 12px; text-align:left}
+  .article-body th{background:var(--surface); color:var(--primary)}
+  .article-body blockquote{
+    margin:0 0 16px; padding:14px 18px; background:var(--surface);
+    border-left:4px solid var(--primary-bright); border-radius:0 var(--r-md) var(--r-md) 0;
+  }
+  .article-body blockquote p{margin:0}
+  .source{font-size:.86rem; color:var(--text-muted); margin-top:32px; padding-top:16px; border-top:1px solid var(--border)}
+  .back-link{display:inline-flex; align-items:center; gap:8px; margin-top:30px; font-weight:700; text-decoration:none; color:var(--primary)}
+  .back-link:hover{color:var(--primary-bright)}
+
+  /* ---------- Footer（トップページと共通） ---------- */
+  footer{border-top:1px solid var(--border); padding:38px 0 46px; background:var(--background)}
+  .footer-in{display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start}
+  footer p{font-size:13px; color:var(--text-muted); margin:6px 0 0}
+  .footer-nav{display:flex; gap:4px; flex-wrap:wrap}
+  .footer-nav a{color:var(--text-muted); text-decoration:none; font-size:13.5px; padding:10px; min-height:40px; display:inline-flex; align-items:center}
+  .footer-nav a:hover{color:var(--primary)}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="../" aria-label="GMSラボ トップへ">
+      <span class="brand-mark">GMS</span>
+      <span class="brand-text">
+        <strong>GMSラボ</strong>
+        <span>GMS合同会社／デジタル歯科技工</span>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="メインナビゲーション">
+      <a href="../#about">GMSについて</a>
+      <a href="../#services">サービス</a>
+      <a href="../#strengths">強み・設備</a>
+      <a href="../#gallery">ギャラリー</a>
+      <a href="../#flow">ご利用の流れ</a>
+      <a href="../#company">会社情報</a>
+      <a href="./" class="active">ブログ</a>
+      <a class="cta" href="../#contact">お問い合わせ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <p class="breadcrumb"><a href="../">トップ</a> ＞ <a href="./">ブログ</a> ＞ デジタルデンチャー</p>
+  <article class="article-card">
+    <p class="post-meta"><time datetime="2026-12-30">2026年12月30日</time><span class="post-cat">デジタルデンチャー</span></p>
+    <h1>1枚のディスクから総義歯を削り出す ― デジタルデンチャーで接着工程がなくなる意味</h1>
+    <div class="article-body">
+
+<h2>総義歯づくりで手間がかかるのは、組み立てる工程です</h2>
+<p>従来の総義歯製作では、義歯床を作り、人工歯を並べ、両者を接着・重合してから形態を整える、というように、材料ごとに分かれた工程をつないでいく必要がありました。工程が分かれるほど、接着面の処理や位置づけの確認など、手作業で品質を左右する場面が増えます。</p>
+<p>デジタルデンチャーの分野では、この組み立ての考え方そのものを変えようとする製品が登場しています。今回取り上げるIvoclarのIvotion Denture Systemは、その代表的な考え方の一つです。この記事は特定製品の優劣を決めるものではありません。メーカーが公表している構成と仕組みを読み解き、モノリシック（一体型）ディスクを見る際の確認点を整理するものです。数値や仕様はすべてIvoclarの公式資料に示されたメーカー側の主張・測定値です。</p>
+<h2>1枚の中に、歯の材料と義歯床の材料が入っている</h2>
+<p>公式資料によると、Ivotionのモノリシックディスクは、人工歯側の材料と義歯床側の材料の両方を1枚の中に備えています。そのため、CADで設計した全部床義歯を、途中で止めない1回の切削工程で製作でき、人工歯と義歯床材を接着する作業は不要だと説明されています。製作の流れは、資料では「選ぶ、削る、磨く」という三つの言葉でまとめられています。</p>
+<p>鍵になるのが、ディスク内部にあるShell Geometry（シェルジオメトリー）という仕組みです。公式資料では、これはデータに基づく三次元の歯と歯列弓の構造で、ディスクの中で歯の部分と義歯床の部分の境目（移行部）を定義する技術だと説明されています。つまり、切削する位置によって境目が行き当たりばったりになるのではなく、設計段階で境目の位置を前提にできる、という考え方です。</p>
+<p>材料については、高度に架橋したPMMAの人工歯側材料と、義歯床側のPMMA材料を組み合わせていると資料は述べています。二つの材料は製造工程で強固な化学結合を形成し、滑らかな移行と内部応力のないモノリシックディスクを実現したとされています。</p>
+<h2>公式資料が示す数値の読み方</h2>
+<p>公式資料には物性に関するグラフも掲載されています。破壊靭性については、ISO 20795-1:2013に基づく社内試験で、高衝撃性義歯床材料の最低要求としてKmax 1.9 MPa・m1/2以上という基準線が示されています。せん断接着強さについては、ISO 10477:2018に基づく社内試験で、規格の最低要求値が5 MPa以上と示されています。</p>
+<p>ここで大切なのは、これらがメーカーの社内試験に基づく公表情報である点です。数値だけを切り取って材料の優劣を断定するのではなく、どの規格で、どのような試験片で測られた値なのかまで含めて読む必要があります。また、実際の適合や強さは、スキャン、設計、切削、研磨まで含めた工程全体と、症例ごとの形態や厚みによっても変わります。</p>
+<p>製品の基本仕様として、公式資料ではIvotionディスクの厚みは38mm、人工歯のシェードはBL3、A1、A2、A3、A3.5、B1、義歯床のシェードはPreference、Pink-V、US-Dと示されています。適用範囲としては、通常の全部床義歯に加え、インプラント支持の義歯、複製義歯、即時義歯、オーバーデンチャーなどが資料に挙げられています。これらは公式資料掲載時点のメーカー情報であり、国内での取扱い、承認範囲、使用条件は、実際に検討する際に国内の公式資料と添付文書・取扱説明で改めて確認する必要があります。</p>
+<h2>1枚で作る方法と、2枚で作る方法は使い分けるもの</h2>
+<p>公式資料では、モノリシックな方法だけでなく、義歯床用と人工歯用の2枚のディスクを使うOversize Process（オーバーサイズ法）も紹介されています。こちらは、義歯床を削る、歯列弓を削る、両者を接着する、最終切削する、研磨するという五つのステップで進みます。資料では、大きな歯列弓など、症例に応じた柔軟さがこの方法の特徴だと説明されています。</p>
+<p>つまり、一体型が常に正解という話ではありません。接着工程をなくして工程を単純にする方法と、あえて工程を分けて柔軟さを確保する方法とでは、向いている症例やラボの運用が異なります。デジタル化の実務では、新しい仕組みの名前だけでなく、自院・自ラボの症例の幅と設備、再製作時の対応まで含めて選ぶことが大切です。なお、デジタルデータが残っていれば再製作の手がかりになる点も、資料がデジタルワークフローの利点として挙げていることの一つです。</p>
+<h2>GMSラボの見方</h2>
+<p>GMSラボは公式サイトで、ジルコニアを中心としたデジタル歯科技工に特化し、ミリングマシンと3Dプリンターを組み合わせたワークフローや、IOSデータ（STL）でのデジタル入稿対応を公開しています。その立場から見ると、モノリシックディスクで注目したいのは、切削が速くなること自体よりも、接着という品質がぶれやすい工程を、材料の設計段階でどう扱っているかという発想です。工程を減らす工夫は、再現性の確保と、問題が起きたときに原因を切り分けやすくすることにつながります。</p>
+<p>なお、この記事はIvoclarの公式情報をもとにした一般的な解説であり、GMSラボが当該製品を採用していることを示すものではありません。材料やシステムを検討する際は、メーカーの一次情報に立ち返り、規格や試験条件、国内での使用条件を確認したうえで、工程全体で検証する姿勢が、安定した技工物づくりにつながります。</p>
+<p class="source">出典: Ivoclar 公式製品資料「Digital Denture - Ivotion Denture System」（2025年版、英語） <a href="https://www.ivoclar.com/medias/DigitalDenture-IvotionDentureSystem-PRO-2025-EN.pdf?context=bWFzdGVyfGNlbHVtLWNvbm5lY3QyLWFzc2V0c3wzMTczMDk1fGFwcGxpY2F0aW9uL3BkZnxhREJrTDJneE1DOHhNakExTWprMk5UUXlOVEU0TWk5RWFXZHBkR0ZzUkdWdWRIVnlaVjlKZG05MGFXOXVSR1Z1ZEhWeVpWTjVjM1JsYlY5UVVrOWZNakF5TlY5RlRpNXdaR1l8OWRjMWJiOTQ5NjM0MzczYzRmYzg1Nzk2Nzk2YmRkYWY0YjM1NmU4ODliZWVkMTZmOTMxMjA1ODYzYzMyZjllMA">https://www.ivoclar.com/medias/DigitalDenture-IvotionDentureSystem-PRO-2025-EN.pdf?context=bWFzdGVyfGNlbHVtLWNvbm5lY3QyLWFzc2V0c3wzMTczMDk1fGFwcGxpY2F0aW9uL3BkZnxhREJrTDJneE1DOHhNakExTWprMk5UUXlOVEU0TWk5RWFXZHBkR0ZzUkdWdWRIVnlaVjlKZG05MGFXOXVSR1Z1ZEhWeVpWTjVjM1JsYlY5UVVrOWZNakF5TlY5RlRpNXdaR1l8OWRjMWJiOTQ5NjM0MzczYzRmYzg1Nzk2Nzk2YmRkYWY0YjM1NmU4ODliZWVkMTZmOTMxMjA1ODYzYzMyZjllMA</a> ／ GMSラボ公式サイト https://gmslabllc-code.github.io/labo/</p>
+
+    </div>
+    <a class="back-link" href="./">← ブログ一覧へ戻る</a>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <span class="brand-text">
+        <strong style="font-size:16px">GMSラボ</strong>
+        <span>GMS合同会社／デジタル歯科技工</span>
+      </span>
+      <p>徳島県徳島市南昭和町1-23-304<br />© GMS合同会社（GMSラボ）</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="../#about">GMSについて</a>
+      <a href="../#services">サービス</a>
+      <a href="../#strengths">強み・設備</a>
+      <a href="../#gallery">ギャラリー</a>
+      <a href="../#flow">ご利用の流れ</a>
+      <a href="../#company">会社情報</a>
+      <a href="./">ブログ</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open'); btn.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+    }
+  });
+  var header = document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+</script>
+
+</body>
+</html>
